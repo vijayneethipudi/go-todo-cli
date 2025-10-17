@@ -1,7 +1,7 @@
 package cmd
 
 import (
-	"fmt"
+	"log/slog"
 
 	"github.com/spf13/cobra"
 )
@@ -12,7 +12,8 @@ var RootCmd = &cobra.Command{
 	Long:  "go-weather is a small cli tool written in Go that fetches current weather data from public API's",
 	Run: func(cmd *cobra.Command, args []string) {
 		// Default function if no sub commands are provided
-		fmt.Println("Welcome to go-weather cli, use --help for available commands")
+		// fmt.Println("Welcome to go-weather cli, use --help for available commands")
+		slog.Info("Welcome to go-weather cli, use --help for available commands")
 	},
 }
 

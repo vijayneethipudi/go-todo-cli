@@ -5,6 +5,7 @@ import (
 	"crypto/tls"
 	"encoding/json"
 	"fmt"
+	"log/slog"
 	"net/http"
 	"time"
 )
@@ -61,5 +62,6 @@ func (c *WeatherSvc) GetCurrentWeather(ctx context.Context, lat, lon float64) (*
 		return nil, err
 	}
 
+	slog.Info(fmt.Sprintf("%v", result))
 	return &result.CurrentWeather, nil
 }
